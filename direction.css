@@ -1,4 +1,7 @@
 .brand-bridge{display:none!important}
+.home-d-bg{filter:grayscale(.78) sepia(.46) contrast(.74) brightness(.58) blur(1.8px)!important}
+.home-d::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background-image:url('assets/print-grain.svg');background-size:210px 210px;opacity:.16;mix-blend-mode:screen}
+.home-d-glow{opacity:.35}
 .menu{padding-bottom:24px!important}
 .team.paper{position:relative;background:#fff4dd;color:#171313;padding-top:52px!important;padding-bottom:56px!important;border-top:12px solid #fee329}
 .team.paper::before{content:'THE PEOPLE BEHIND THE FLAVOR';display:block;width:max-content;max-width:calc(100% - 32px);margin:-52px auto 30px;background:#fee329;color:#171313;padding:12px 25px;font:700 15px var(--label);letter-spacing:.13em;text-align:center;transform:rotate(-2deg)}
@@ -20,3 +23,4 @@
 .road-line{position:absolute;bottom:20px;width:120%;height:6px;transform:rotate(-5deg);background:repeating-linear-gradient(90deg,#fee329 0 55px,transparent 55px 90px);opacity:.7}
 .road-line-two{bottom:4px;opacity:.35}
 @media(max-width:800px){.team.paper{padding-top:36px!important;padding-bottom:40px!important}.team.paper::before{margin:-36px auto 24px;font-size:12px}.team-solo{box-shadow:7px 7px 0 #a82025}.location-clean{grid-template-columns:1fr;padding:55px 24px 30px;gap:0}.location-art{min-height:320px}.location-art img{width:105%}.road-sign{right:3%;top:0}.location-clean h2{font-size:clamp(40px,10vw,62px)}}
+@media(max-width:800px){.home-d-bg{filter:grayscale(.68) sepia(.38) contrast(.78) brightness(.64) blur(1.2px)!important}.home-d::before{opacity:.13}}
