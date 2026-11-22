@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 450" fill="none">
+<defs><filter id="shadow" x="-20%" y="-40%" width="150%" height="200%"><feGaussianBlur stdDeviation="13"/></filter><linearGradient id="body" x1="80" y1="140" x2="640" y2="360" gradientUnits="userSpaceOnUse"><stop stop-color="#E23532"/><stop offset=".55" stop-color="#A82025"/><stop offset="1" stop-color="#720F19"/></linearGradient></defs>
+<ellipse cx="400" cy="382" rx="350" ry="25" fill="#030D1A" opacity=".75" filter="url(#shadow)"/>
+<path d="M80 282c9-36 32-58 76-69l77-20 77-75c19-19 42-28 72-28h156c34 0 59 11 80 33l65 74 55 11c38 8 54 26 61 60l7 54-18 29H78l-20-23 4-46z" fill="url(#body)" stroke="#FEE329" stroke-width="7" stroke-linejoin="round"/>
+<path d="m263 194 59-64c16-17 29-20 59-20h39v86H263zm183-84h85c26 0 42 8 56 24l52 62H446v-86z" fill="#12283B" stroke="#FFF4DD" stroke-width="6" stroke-linejoin="round"/>
+<path d="M419 110v86M257 212h380" stroke="#FEE329" stroke-width="5" opacity=".7"/>
+<path d="M121 280h575" stroke="#FFF4DD" stroke-width="7" opacity=".9"/>
+<path d="M75 300h58m566-3h46" stroke="#FEE329" stroke-width="16" stroke-linecap="round"/>
+<rect x="313" y="223" width="219" height="62" rx="9" fill="#FFF4DD" stroke="#FEE329" stroke-width="5"/>
+<text x="423" y="266" fill="#A82025" font-family="Arial,sans-serif" font-size="31" font-weight="900" text-anchor="middle" letter-spacing="1">DMV CRABROLLS</text>
+<circle cx="205" cy="332" r="55" fill="#171313" stroke="#FEE329" stroke-width="8"/><circle cx="205" cy="332" r="25" fill="#FFF4DD"/><circle cx="640" cy="332" r="55" fill="#171313" stroke="#FEE329" stroke-width="8"/><circle cx="640" cy="332" r="25" fill="#FFF4DD"/>
+<path d="m724 243 30 2 15 28-38 2" fill="#FEE329"/><path d="M70 260h41l-12 28H58" fill="#FFF4DD"/>
+<text x="430" y="56" fill="#FEE329" font-family="Arial,sans-serif" font-size="25" font-weight="900" text-anchor="middle" letter-spacing="9">DC ★ MD ★ VA</text>
+</svg>
