@@ -99,10 +99,20 @@
 .boss-kicker{margin:0 0 14px;font:700 clamp(18px,1.8vw,26px)/1 var(--label);letter-spacing:.1em;text-transform:uppercase;color:#ffca27}
 .boss-copy h2{margin:0 0 22px;font:400 clamp(60px,8vw,120px)/.9 var(--display);letter-spacing:.005em;text-transform:uppercase;color:#fff}
 .boss-text{margin:0 0 clamp(28px,3vw,40px);max-width:44ch;font:500 clamp(17px,1.4vw,20px)/1.65 var(--body);color:#dfe6ec}
-.boss-fact{max-width:520px;padding:clamp(22px,2.4vw,32px) clamp(22px,2.6vw,36px);background:#0c2945;border-left:5px solid #ffca27;border-radius:0 6px 6px 0;transition:transform .7s cubic-bezier(.23,1,.32,1) .3s,opacity .7s .3s}
-.bf-label{margin:0 0 8px;font:700 clamp(18px,1.8vw,24px)/1 var(--label);letter-spacing:.1em;text-transform:uppercase;color:#ffca27}
-.bf-head{margin:0 0 10px;font:400 clamp(30px,3.2vw,46px)/1.05 var(--display);color:#fff}
-.bf-text{margin:0;font:600 clamp(15px,1.25vw,18px)/1.55 var(--body);color:#dfe6ec}
+.boss-fact{position:relative;max-width:520px;transition:transform .7s cubic-bezier(.23,1,.32,1) .3s,opacity .7s .3s}
+.bf-btn{display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:100%;padding:22px 26px;background:repeating-linear-gradient(-45deg,#0c2945 0 14px,#0a2440 14px 28px);border:2px dashed #ffca27;border-radius:8px;color:#ffca27;font:700 clamp(20px,2vw,26px)/1 var(--label);letter-spacing:.08em;text-transform:uppercase;text-align:left;cursor:pointer;transition:transform .2s,background-color .2s}
+.bf-btn span{font:600 14px/1 var(--body);letter-spacing:.04em;text-transform:none;color:#b6c4d0}
+.bf-btn:hover{transform:translateY(-2px) rotate(-.5deg)}
+.bf-btn:focus-visible{outline:3px solid #fff4dd;outline-offset:3px}
+.bf-card{position:relative;padding:26px 28px;background:#fff4dd;color:#171313;border-radius:6px;box-shadow:0 24px 40px -18px rgba(0,0,0,.7);animation:bf-open .5s cubic-bezier(.2,1.3,.4,1) both}
+.bf-label{margin:0 0 8px;font:700 15px/1 var(--label);letter-spacing:.14em;text-transform:uppercase;color:#a82025}
+.bf-head{margin:0 0 8px;font:400 clamp(28px,3vw,40px)/1.05 var(--display);color:#071e33}
+.bf-text{margin:0;font:600 clamp(16px,1.3vw,18px)/1.5 var(--body);color:#3a3a3a}
+.bf-stamp{position:absolute;right:16px;top:-20px;padding:6px 14px;border:4px solid #a82025;background:#fff4dd;color:#a82025;font:700 18px/1 var(--label);letter-spacing:.08em;text-transform:uppercase;animation:bf-slam .5s cubic-bezier(.2,1.4,.4,1) .35s both}
+.boss-fact.is-open .bf-btn{display:none}
+@keyframes bf-open{from{opacity:0;transform:rotateX(-80deg) translateY(-10px);transform-origin:top}to{opacity:1;transform:none}}
+@keyframes bf-slam{0%{opacity:0;transform:scale(2.6) rotate(-16deg)}60%{opacity:1;transform:scale(.9) rotate(-7deg)}100%{opacity:1;transform:rotate(-7deg)}}
+@media(prefers-reduced-motion:reduce){.bf-card,.bf-stamp{animation:none}}
 /* entrance: the polaroid drops in, the fun fact slides over */
 .boss-in.arrival{transform:none}
 .boss-in.arrival .boss-photo{opacity:0;transform:rotate(-9deg) translateY(40px)}

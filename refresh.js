@@ -62,3 +62,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
   phone.addEventListener('change', update);
   update();
 })();
+
+/* owner fun fact: tap to open the classified card */
+(function(){var f=document.querySelector('.boss-fact');if(!f)return;var b=f.querySelector('.bf-btn'),c=f.querySelector('.bf-card');
+b.addEventListener('click',function(){c.hidden=false;f.classList.add('is-open');b.setAttribute('aria-expanded','true');c.setAttribute('tabindex','-1');c.focus({preventScroll:true});});})();
