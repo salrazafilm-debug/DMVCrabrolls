@@ -9,18 +9,5 @@
 .team-solo{transform:rotate(-2deg);box-shadow:12px 12px 0 #a82025}
 .team-copy2 .meet-title{color:#a82025;text-shadow:3px 3px 0 #fee329}
 .team-copy2 .team-sub,.team-copy2 .team-text{color:#171313}
-.find-showcase{background:#03172c!important;position:relative;overflow:hidden}
-.find-showcase::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#03172c 8%,rgba(3,23,44,.72) 60%,rgba(3,23,44,.22)),url('assets/stadium-golden-hour.webp') center/cover;opacity:.45}
-.location-clean{position:relative;z-index:1;padding:80px max(5vw,25px);color:#fff4dd;max-width:1450px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:25px}
-.location-clean .eyebrow{color:#fee329;letter-spacing:.22em}
-.location-clean h2{font-size:clamp(40px,5vw,76px);text-shadow:3px 4px 0 #a82025}
-.location-clean em{color:#fee329;font-style:normal}
-.location-art{position:relative;min-height:430px;display:flex;align-items:center;justify-content:center;isolation:isolate}
-.location-art img{position:relative;z-index:2;width:110%;max-width:740px;filter:drop-shadow(0 20px 14px rgba(0,0,0,.35))}
-.location-art::before{content:'';position:absolute;width:80%;aspect-ratio:1;border:2px dashed rgba(254,227,41,.55);border-radius:50%;transform:rotate(-18deg) scaleY(.65)}
-.road-sign{position:absolute;right:3%;top:8%;z-index:3;background:#fee329;color:#171313;border:5px solid #fff4dd;box-shadow:6px 6px 0 #a82025;transform:rotate(6deg);padding:8px 13px;font:700 13px var(--label);letter-spacing:.08em}
-.road-sign b{display:block;font:400 52px/1 var(--heading)}
-.road-line{position:absolute;bottom:20px;width:120%;height:6px;transform:rotate(-5deg);background:repeating-linear-gradient(90deg,#fee329 0 55px,transparent 55px 90px);opacity:.7}
-.road-line-two{bottom:4px;opacity:.35}
-@media(max-width:800px){.team.paper{padding-top:36px!important;padding-bottom:40px!important}.team.paper::before{margin:-36px auto 24px;font-size:12px}.team-solo{box-shadow:7px 7px 0 #a82025}.location-clean{grid-template-columns:1fr;padding:55px 24px 30px;gap:0}.location-art{min-height:320px}.location-art img{width:105%}.road-sign{right:3%;top:0}.location-clean h2{font-size:clamp(40px,10vw,62px)}}
+@media(max-width:800px){.team.paper{padding-top:36px!important;padding-bottom:40px!important}.team.paper::before{margin:-36px auto 24px;font-size:12px}.team-solo{box-shadow:7px 7px 0 #a82025}}
 @media(max-width:800px){.home-d-bg{filter:grayscale(.68) sepia(.38) contrast(.78) brightness(.64) blur(1.2px)!important}.home-d::before{opacity:.13}}

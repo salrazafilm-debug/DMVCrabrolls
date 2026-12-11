@@ -12,6 +12,7 @@
     "render:clean": "remotion render src/index.ts MumboClean out/mumbo-clean.mp4 --codec=h264 --crf=17"
   },
   "dependencies": {
+    "@lucasmarkes/hairline": "^0.5.1",
     "@remotion/cli": "4.0.543",
     "@remotion/renderer": "4.0.543",
     "react": "19.3.1",
