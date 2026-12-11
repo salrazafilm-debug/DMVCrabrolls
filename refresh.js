@@ -7,7 +7,6 @@ if (foodPrompt) {
   document.querySelector('.home-d-stack').append(link);
   foodPrompt.remove();
 }
-document.querySelectorAll('a[href="#story"]').forEach(a => { a.href = '#team'; a.textContent = 'Our team'; });
 document.querySelector('#quick-inquiry').addEventListener('submit', e => {
   e.preventDefault(); const d = new FormData(e.currentTarget);
   const result = document.querySelector('#quick-result');
@@ -18,5 +17,48 @@ const ticker = document.querySelector('.dmv-ticker');
 window.addEventListener('scroll', () => { ticker.style.opacity = String(Math.max(0, 1 - Math.max(0, -ticker.getBoundingClientRect().top) / 140)); }, {passive:true});
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
   const observer = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('arrived'); observer.unobserve(e.target); } }), {threshold:0.12});
-  document.querySelectorAll('.crew-in,.cater-in').forEach(el => {el.classList.add('arrival'); observer.observe(el);});
+  document.querySelectorAll('.boss-in,.reel,.crew-in,.cater-in').forEach(el => {el.classList.add('arrival'); observer.observe(el);});
 }
+// Reel on phones: the strip glides through the photos on its own, loops seamlessly,
+// pauses while the visitor touches it, and picks back up a moment after.
+(() => {
+  const strip = document.querySelector('.reel-strip');
+  if (!strip || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const phone = matchMedia('(max-width: 800px)');
+  const originals = [...strip.querySelectorAll('.reel-panel')];
+  originals.forEach(panel => {
+    const clone = panel.cloneNode(true);
+    clone.classList.add('reel-clone');
+    clone.removeAttribute('data-photo');
+    clone.setAttribute('aria-hidden', 'true');
+    clone.tabIndex = -1;
+    clone.addEventListener('click', () => panel.click());
+    strip.append(clone);
+  });
+  const SPEED = 34; // pixels per second
+  let pos = 0, last = 0, frame = 0, visible = false, holdUntil = 0;
+  const loopWidth = () => strip.querySelector('.reel-clone').offsetLeft - originals[0].offsetLeft;
+  const tick = now => {
+    frame = requestAnimationFrame(tick);
+    const dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
+    if (now < holdUntil) { pos = strip.scrollLeft; return; }
+    const w = loopWidth();
+    pos += SPEED * dt;
+    if (pos >= w) pos -= w;
+    strip.scrollLeft = pos;
+  };
+  const update = () => {
+    const run = phone.matches && visible;
+    strip.classList.toggle('is-auto', phone.matches);
+    if (run && !frame) { last = 0; pos = strip.scrollLeft; frame = requestAnimationFrame(tick); }
+    if (!run && frame) { cancelAnimationFrame(frame); frame = 0; }
+  };
+  const hold = ms => { holdUntil = performance.now() + ms; };
+  strip.addEventListener('pointerdown', () => hold(1e9), { passive: true });
+  strip.addEventListener('touchstart', () => hold(1e9), { passive: true });
+  ['pointerup', 'pointercancel', 'touchend'].forEach(t => strip.addEventListener(t, () => hold(2500), { passive: true }));
+  if ('IntersectionObserver' in window) new IntersectionObserver(e => { visible = e[0].isIntersecting; update(); }).observe(strip);
+  else visible = true;
+  phone.addEventListener('change', update);
+  update();
+})();
