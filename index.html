@@ -14,7 +14,7 @@
 <header>
 <a class="brand" href="#home" aria-label="DMV Crabrolls home"><img class="brand-mark" src="assets/logo-mark.webp" alt="DMV Crabrolls" width="560" height="403"><span class="mini-logo" aria-hidden="true"><img src="assets/hero.webp" alt=""></span><span class="brand-text">DMV <b>CRABROLLS</b></span></a>
 <button class="nav-toggle" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false"><span></span><span></span><span></span></button>
-<nav id="navigation" aria-label="Main navigation"><a href="#home">Home</a><a href="#story">About</a><a href="#menu">Menu</a><a href="#gallery">The moments</a><a href="#find-us">Find us</a></nav>
+<nav id="navigation" aria-label="Main navigation"><a href="#home">Home</a><a href="#story">About</a><a href="#menu">Menu</a><a href="#gallery">The moments</a></nav>
 <a class="button yellow header-follow" href="https://www.instagram.com/thedmvcrabrolls" target="_blank" rel="noopener">Follow us <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a>
 </header>
 <main>
@@ -43,15 +43,16 @@
 </div>
 <p class="menu-note">Ask the team for current prices, availability, and allergen information.</p>
 </section>
-<section class="team paper" id="team" aria-labelledby="team-title"><div class="wrap">
-<div class="team-grid2"><figure class="team-full-photo team-solo"><img src="assets/sade-and-tony.jpeg" alt="Chef Sade and Chef Tony together in the DMV Crabrolls kitchen" loading="lazy"><figcaption>CHEF SADE + CHEF TONY</figcaption></figure><div class="team-copy2"><h2 id="team-title" class="meet-title">MEET THE TEAM</h2><p class="team-sub">Chef Sade. Chef Tony. <em>One good crew.</em></p><p class="team-text">The people behind your next favorite bite. Meet Chef Sade and Chef Tony, part of the DMV Crabrolls kitchen team.</p></div></div>
+<section class="crew" id="team" aria-labelledby="team-title"><div class="crew-in">
+<h2 id="team-title">Meet the team</h2>
+<div class="crew-photos"><figure><img src="assets/sade-and-tony.jpeg" alt="Chef Sade and Chef Tony together in the DMV Crabrolls kitchen" loading="lazy"></figure></div>
 </div></section>
 <section id="entry-pass" class="entry-pass" aria-labelledby="entry-pass-title">
 <img class="entry-pass-backdrop" src="assets/concession-backdrop.webp" alt="" loading="lazy">
 <div class="entry-pass-content">
 <p class="entry-pass-eyebrow">DMV CRABROLLS • NORTHWEST STADIUM</p>
 <h2 id="entry-pass-title">Your game-day <em>stop.</em></h2>
-<div class="entry-pass-float"><a class="entry-pass-link" href="#find-us" aria-label="View location details for DMV Crabrolls at Section 141"><span class="entry-pass-ticket"><img src="assets/floating-fan-ticket.webp" alt="DMV Crabrolls decorative fan ticket for Section 141 at Northwest Stadium" width="1500" height="600" loading="lazy"></span></a></div>
+<div class="entry-pass-float"><a class="entry-pass-link" href="https://www.google.com/maps/search/?api=1&amp;query=Northwest+Stadium+Landover+Maryland" target="_blank" rel="noopener" aria-label="Get directions to DMV Crabrolls at Section 141"><span class="entry-pass-ticket"><img src="assets/floating-fan-ticket.webp" alt="DMV Crabrolls decorative fan ticket for Section 141 at Northwest Stadium" width="1500" height="600" loading="lazy"></span></a></div>
 <p class="entry-pass-hint"><span class="entry-pass-desktop-hint">Move your cursor over the ticket. </span><span class="entry-pass-touch-hint">Tilt your phone to move the ticket. </span>Select it to find us.</p>
 <p class="entry-pass-note">Fan artwork · Not valid for stadium admission</p>
 <button class="entry-pass-tilt" type="button" hidden>Turn on tilt</button>
@@ -65,30 +66,28 @@
 <button class="moment moment-more" hidden data-photo="assets/community-stadium.jpeg" data-caption="DMV pride, all around." aria-label="View community moments at the stadium"><img src="assets/community-stadium.jpeg" alt="Two guests smiling together near the DMV Crabrolls stadium concession" loading="lazy"></button>
 <button class="moment moment-more" hidden data-photo="assets/quesadillas-prep.jpeg" data-caption="A little look behind the flavor." aria-label="View quesadillas being prepared"><img src="assets/quesadillas-prep.jpeg" alt="Golden quesadillas lined up on a cutting board during food preparation" loading="lazy"></button>
 <button class="moment moment-more" hidden data-photo="assets/james-community.jpeg" data-caption="Good people bring the good energy." aria-label="View Chef James with a stadium guest"><img src="assets/james-community.jpeg" alt="Chef James with a guest holding a food box at the stadium" loading="lazy"></button>
-</div><div class="moments-more"><button class="button outline moments-toggle" type="button" aria-expanded="false">Show more <span>↓</span></button></div></section>
+</div><div class="moments-more"><button class="button outline moments-toggle" type="button" aria-expanded="false">Show more</button></div></section>
 </div>
 <section class="cater" id="catering" aria-labelledby="catering-title"><div class="cater-in">
-<div class="cater-copy"><p class="kicker">Catering</p><h2 id="catering-title">Your people.<br>Our flavor.</h2><p>Planning a party, work gathering, or community celebration? Tell us what you have in mind.</p></div>
+<h2 id="catering-title" class="cater-title">Catering<span>.</span></h2>
+<ul class="cater-types" aria-label="What we cater">
+<li><span class="ct-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.5 2.8c-3.3 0-5.6 2.5-5.6 5.8 0 3.6 2.8 6.4 5.6 7.2 2.8-.8 5.6-3.6 5.6-7.2 0-3.3-2.3-5.8-5.6-5.8z"/><path d="M10.3 16.9h2.4l-1.2-1.1z"/><path d="M11.5 16.9c-1.6 1.4 1.6 2.6 0 4.3"/><path d="M20 3.2v2.4M18.8 4.4h2.4M3.6 12.2v1.8M2.7 13.1h1.8"/></svg></span><span class="ct-label">Events<br>&amp; Parties</span></li>
+<li><span class="ct-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 21V4.5c0-.8.7-1.5 1.5-1.5h10c.8 0 1.5.7 1.5 1.5V21"/><path d="M3.5 21h17"/><path d="M9 7.5h1.5M13.5 7.5H15M9 11h1.5M13.5 11H15"/><path d="M10 21v-4h4v4"/></svg></span><span class="ct-label">Corporate<br>&amp; Work Events</span></li>
+<li><span class="ct-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20.5h14"/><path d="M6 20.5v-6.5c0-.8.7-1.5 1.5-1.5h9c.8 0 1.5.7 1.5 1.5v6.5"/><path d="M6 16.2c1.5 1.3 2.7 1.3 4 0s2.5-1.3 4 0 2.7 1.3 4 0"/><path d="M12 12.5V9.6"/><path d="M12 5c1.3 1.2 1.3 2.4 0 3.4-1.3-1-1.3-2.2 0-3.4z"/></svg></span><span class="ct-label">Private<br>Celebrations</span></li>
+</ul>
+<div class="cater-grid">
+<div class="cater-copy"><p class="cater-lead">Your people.<br><em>Our flavor.</em></p><p>Planning a party, work gathering, or community celebration? Tell us what you have in mind.</p></div>
 <form id="quick-inquiry" class="cater-form">
 <label><span>Your name</span><input name="name" autocomplete="name" required placeholder="Your name"></label>
 <label><span>Email or phone</span><input name="contact" required placeholder="Where can we reach you?"></label>
 <label><span>Event details</span><textarea name="event" required rows="3" placeholder="Date, location, guest count, and what you’re planning"></textarea></label>
-<button class="cat-submit" type="submit">Prepare inquiry <span aria-hidden="true">→</span></button>
+<button class="cat-submit" type="submit">Prepare inquiry</button>
 <p class="form-note">Prepare your details, then send them to us on Instagram.</p>
-<div id="quick-result" hidden><p>Your inquiry is ready. Copy it below, then paste it into an Instagram message to @thedmvcrabrolls.</p><textarea aria-label="Your prepared inquiry" rows="6" readonly></textarea><a class="cat-ig" href="https://www.instagram.com/thedmvcrabrolls/" target="_blank" rel="noopener">Message us on Instagram <span aria-hidden="true">↗</span></a></div>
-</form></div></section>
-<section class="find-banner" id="find-us" aria-labelledby="find-title">
-<h2 id="find-title" class="sr-only">Find us at Section 141</h2>
-<a class="find-banner-link" href="https://www.google.com/maps/search/?api=1&amp;query=Northwest+Stadium+Landover+Maryland" target="_blank" rel="noopener" aria-label="Find us at Section 141, Northwest Stadium. Get directions"><img src="assets/section-141-banner.webp" alt="Find us at Section 141, Northwest Stadium" width="1971" height="645" loading="lazy"></a>
-<div class="find-meta">
-<p class="find-place"><strong>Northwest Stadium</strong><span>Landover, MD</span></p>
-<p class="find-next"><small>Next home game</small><span class="fn-date">Check the Commanders schedule</span><span class="fn-opp"></span><span class="fn-time"></span></p>
-<a class="find-directions" href="https://www.google.com/maps/search/?api=1&amp;query=Northwest+Stadium+Landover+Maryland" target="_blank" rel="noopener">Get directions <span aria-hidden="true">→</span></a>
-</div>
-</section>
+<div id="quick-result" hidden><p>Your inquiry is ready. Copy it below, then paste it into an Instagram message to @thedmvcrabrolls.</p><textarea aria-label="Your prepared inquiry" rows="6" readonly></textarea><a class="cat-ig" href="https://www.instagram.com/thedmvcrabrolls/" target="_blank" rel="noopener">Message us on Instagram</a></div>
+</form></div></div></section>
 <section class="truck-line" aria-label="Food truck announcement"><p><b>Food truck coming soon.</b> More places. Same DMV pride.</p></section>
 <section class="schedule" id="schedule" aria-label="Home game schedule" hidden><div class="wrap">
-<div class="schedule-head"><p class="eyebrow">Home games · Northwest Stadium</p><button class="button outline schedule-toggle" type="button" aria-expanded="false" aria-controls="game-list">See all games <span>↓</span></button></div>
+<div class="schedule-head"><p class="eyebrow">Home games · Northwest Stadium</p><button class="button outline schedule-toggle" type="button" aria-expanded="false" aria-controls="game-list">See all games</button></div>
 <ol class="game-list" id="game-list">
 <li data-date="2026-10-11" data-opp="vs Giants" data-time="1:00 PM"><time>Sun, Oct 11</time><span class="game-opp">vs Giants</span><span class="game-time">1:00 PM</span></li>
 <li data-date="2026-11-01" data-opp="vs Eagles" data-time="8:20 PM"><time>Sun, Nov 1</time><span class="game-opp">vs Eagles</span><span class="game-time">8:20 PM</span></li>
@@ -103,18 +102,18 @@
 </main>
 <footer class="site-footer site-end"><div class="end-wrap">
 <div class="end-brand"><a class="end-logo" href="#home" aria-label="DMV Crabrolls home"><img src="assets/logo-mark.webp" alt="" width="560" height="403"></a><div><p class="end-name">DMV Crabrolls</p><p class="end-tag">The best food in the land.</p></div></div>
-<div class="end-nav" role="navigation" aria-label="Footer navigation"><a href="#menu">Menu</a><a href="#team">Our team</a><a href="#gallery">The moments</a><a href="#catering">Catering</a><a href="#find-us">Section 141</a></div>
+<div class="end-nav" role="navigation" aria-label="Footer navigation"><a href="#menu">Menu</a><a href="#team">Our team</a><a href="#gallery">The moments</a><a href="#catering">Catering</a></div>
 <div class="end-social"><a href="https://www.instagram.com/thedmvcrabrolls" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@dmvcrabrolls" target="_blank" rel="noopener">TikTok</a></div>
-<div class="end-base"><small>© <span id="year"></span> DMV Crabrolls</small><a href="#home">Back to top ↑</a></div>
+<div class="end-base"><small>© <span id="year"></span> DMV Crabrolls</small><a href="#home">Back to top</a></div>
 </div></footer>
-<dialog id="dish-dialog" aria-labelledby="dish-title"><button class="close" data-close aria-label="Close dish details">×</button><h2 id="dish-title"></h2><p id="dish-body"></p><p class="dialog-note">Ask the team about current pricing, ingredients, allergens, and availability.</p><button class="button red" data-find>Find us & order <span>→</span></button></dialog>
-<dialog id="order-dialog" aria-labelledby="order-title"><button class="close" data-close aria-label="Close ordering information">×</button><p class="eyebrow">Come hungry</p><h2 id="order-title">Ready for<br>crabrolls?</h2><p>Find the DMV Crabrolls team at Section 141, Northwest Stadium. Ask the team for today’s menu and order in person.</p><p class="dialog-note">Stadium admission and concession availability may vary by event.</p><button class="button yellow" data-find>See our location <span>→</span></button><button class="text-button" data-go-catering>Planning an event? <span>↗</span></button></dialog>
-<dialog id="catering-dialog" aria-labelledby="catering-dialog-title"><button class="close" data-close aria-label="Close event planner">×</button><p class="eyebrow">Let’s get your people together</p><h2 id="catering-dialog-title">Plan your event.</h2><p>Prepare your event details to share with the DMV Crabrolls team.</p><form id="catering-form"><div class="form-row"><label>Your name<input name="name" autocomplete="name" required placeholder="First and last name"></label><label>Email<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label></div><div class="form-row"><label>Event date<input name="date" type="date" required></label><label>Estimated guests<input name="guests" type="number" min="1" max="100000" required placeholder="50"></label></div><label>Location<input name="location" required placeholder="City or venue"></label><label>Tell us about your event<textarea name="details" rows="3" placeholder="Occasion, food interests, timing…"></textarea></label><button class="button red" type="submit">Prepare inquiry <span>→</span></button></form><div id="inquiry-result" hidden><h3>Your event details are ready.</h3><p>Copy or download these details and share them with the team to discuss availability. This has not been sent or booked.</p><pre id="inquiry-text"></pre><div class="result-actions"><button class="button yellow" id="copy-inquiry">Copy details</button><button class="button navy" id="download-inquiry">Download</button></div><p id="copy-status" role="status"></p><button class="text-button" id="edit-inquiry">Edit details <span>↗</span></button></div></dialog>
-<dialog id="photo-dialog" class="photo-dialog" aria-labelledby="photo-caption"><button class="close" data-close aria-label="Close photo">×</button><figure><img id="photo-image" alt=""><figcaption id="photo-caption"></figcaption></figure><div class="photo-controls"><button id="previous-photo" aria-label="Previous photo">←</button><span id="photo-counter" aria-live="polite"></span><button id="next-photo" aria-label="Next photo">→</button></div></dialog>
-<script src="app.js?v=20261116a"></script>
+<dialog id="dish-dialog" aria-labelledby="dish-title"><button class="close" data-close aria-label="Close dish details">×</button><h2 id="dish-title"></h2><p id="dish-body"></p><p class="dialog-note">Ask the team about current pricing, ingredients, allergens, and availability.</p><button class="button red" data-find>Find us & order</button></dialog>
+<dialog id="order-dialog" aria-labelledby="order-title"><button class="close" data-close aria-label="Close ordering information">×</button><p class="eyebrow">Come hungry</p><h2 id="order-title">Ready for<br>crabrolls?</h2><p>Find the DMV Crabrolls team at Section 141, Northwest Stadium. Ask the team for today’s menu and order in person.</p><p class="dialog-note">Stadium admission and concession availability may vary by event.</p><button class="button yellow" data-find>See our location</button><button class="text-button" data-go-catering>Planning an event?</button></dialog>
+<dialog id="catering-dialog" aria-labelledby="catering-dialog-title"><button class="close" data-close aria-label="Close event planner">×</button><p class="eyebrow">Let’s get your people together</p><h2 id="catering-dialog-title">Plan your event.</h2><p>Prepare your event details to share with the DMV Crabrolls team.</p><form id="catering-form"><div class="form-row"><label>Your name<input name="name" autocomplete="name" required placeholder="First and last name"></label><label>Email<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label></div><div class="form-row"><label>Event date<input name="date" type="date" required></label><label>Estimated guests<input name="guests" type="number" min="1" max="100000" required placeholder="50"></label></div><label>Location<input name="location" required placeholder="City or venue"></label><label>Tell us about your event<textarea name="details" rows="3" placeholder="Occasion, food interests, timing…"></textarea></label><button class="button red" type="submit">Prepare inquiry</button></form><div id="inquiry-result" hidden><h3>Your event details are ready.</h3><p>Copy or download these details and share them with the team to discuss availability. This has not been sent or booked.</p><pre id="inquiry-text"></pre><div class="result-actions"><button class="button yellow" id="copy-inquiry">Copy details</button><button class="button navy" id="download-inquiry">Download</button></div><p id="copy-status" role="status"></p><button class="text-button" id="edit-inquiry">Edit details</button></div></dialog>
+<dialog id="photo-dialog" class="photo-dialog" aria-labelledby="photo-caption"><button class="close" data-close aria-label="Close photo">×</button><figure><img id="photo-image" alt=""><figcaption id="photo-caption"></figcaption></figure><div class="photo-controls"><button id="previous-photo" aria-label="Previous photo">Prev</button><span id="photo-counter" aria-live="polite"></span><button id="next-photo" aria-label="Next photo">Next</button></div></dialog>
+<script src="app.js?v=20261211a"></script>
 <script src="ticket.js?v=20261024m"></script>
 <link rel="stylesheet" href="refresh.css?v=1">
-<link rel="stylesheet" href="direction.css?v=4">
-<link rel="stylesheet" href="bottom.css?v=5">
-<script src="refresh.js?v=3"></script>
+<link rel="stylesheet" href="direction.css?v=5">
+<link rel="stylesheet" href="bottom.css?v=9">
+<script src="refresh.js?v=5"></script>
 </body></html>

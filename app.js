@@ -10,7 +10,7 @@ dialogs.forEach(d => { d.addEventListener('close', () => document.body.classList
 document.querySelectorAll('[data-dish]').forEach(b => b.addEventListener('click', () => { const card = b.closest('.food-card'); $('#dish-title').textContent = card.querySelector('h3').innerText; $('#dish-body').textContent = card.querySelector('.food-description p').textContent; showDialog($('#dish-dialog')); }));
 document.querySelectorAll('[data-order]').forEach(b => b.addEventListener('click', () => showDialog($('#order-dialog'))));
 document.querySelectorAll('[data-catering]').forEach(b => b.addEventListener('click', () => showDialog($('#catering-dialog'))));
-document.querySelectorAll('[data-find]').forEach(b => b.addEventListener('click', () => { closeDialog(b.closest('dialog')); $('#find-us').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'}); }));
+document.querySelectorAll('[data-find]').forEach(b => b.addEventListener('click', () => { closeDialog(b.closest('dialog')); }));
 $('[data-go-catering]').addEventListener('click', () => showDialog($('#catering-dialog')));
 const localDate = new Date(); localDate.setMinutes(localDate.getMinutes() - localDate.getTimezoneOffset()); $('[name=date]').min = localDate.toISOString().slice(0,10);
 let inquiry = '';
@@ -77,7 +77,6 @@ $('#photo-dialog').addEventListener('keydown', event => { if(event.key === 'Arro
     const open = !list.classList.contains('expanded');
     list.classList.toggle('expanded', open);
     toggle.setAttribute('aria-expanded', String(open));
-    toggle.querySelector('span').textContent = open ? '↑' : '↓';
     toggle.firstChild.textContent = open ? 'Show next game only ' : 'See all games ';
   });
   if (next) next.classList.add('is-next');
@@ -167,7 +166,6 @@ $('#photo-dialog').addEventListener('keydown', event => { if(event.key === 'Arro
     extra.forEach(el => { el.hidden = !open; });
     toggle.setAttribute('aria-expanded', String(open));
     toggle.firstChild.textContent = open ? 'Show less ' : 'Show more ';
-    toggle.querySelector('span').textContent = open ? '↑' : '↓';
   });
 })();
 

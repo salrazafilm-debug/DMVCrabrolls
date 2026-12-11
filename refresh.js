@@ -3,7 +3,7 @@ const foodPrompt = document.querySelector('.menu-kicker');
 if (foodPrompt) {
   const link = document.createElement('a');
   link.className = 'hero-food-link'; link.href = '#menu';
-  link.textContent = 'SEE OUR FOOD ↓';
+  link.textContent = 'SEE OUR FOOD';
   document.querySelector('.home-d-stack').append(link);
   foodPrompt.remove();
 }
@@ -18,5 +18,5 @@ const ticker = document.querySelector('.dmv-ticker');
 window.addEventListener('scroll', () => { ticker.style.opacity = String(Math.max(0, 1 - Math.max(0, -ticker.getBoundingClientRect().top) / 140)); }, {passive:true});
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
   const observer = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('arrived'); observer.unobserve(e.target); } }), {threshold:0.12});
-  document.querySelectorAll('.team-grid2,.cater').forEach(el => {el.classList.add('arrival'); observer.observe(el);});
+  document.querySelectorAll('.crew-in,.cater-in').forEach(el => {el.classList.add('arrival'); observer.observe(el);});
 }
