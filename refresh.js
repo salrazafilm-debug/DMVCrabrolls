@@ -67,6 +67,10 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
 (function(){var f=document.querySelector('.boss-fact');if(!f)return;var b=f.querySelector('.bf-btn'),c=f.querySelector('.bf-card');
 b.addEventListener('click',function(){c.hidden=false;f.classList.add('is-open');b.setAttribute('aria-expanded','true');c.setAttribute('tabindex','-1');c.focus({preventScroll:true});});})();
 
-/* game day video: play only while on screen */
-(function(){var v=document.querySelector('.clip video');if(!v||!('IntersectionObserver' in window))return;
-new IntersectionObserver(function(e){if(e[0].isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){});}else v.pause();},{threshold:.25}).observe(v);})();
+/* game day video: autoplay everywhere (phones too), pause off screen */
+(function(){var v=document.querySelector('.clip video');if(!v)return;
+v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');v.playsInline=true;
+var onScreen=true;function go(){if(onScreen&&v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){});}}
+go();v.addEventListener('canplay',go);
+['touchstart','pointerdown','scroll'].forEach(function(t){window.addEventListener(t,go,{passive:true});});
+if('IntersectionObserver' in window)new IntersectionObserver(function(e){onScreen=e[0].isIntersecting;if(onScreen)go();else v.pause();},{threshold:.15}).observe(v);})();
