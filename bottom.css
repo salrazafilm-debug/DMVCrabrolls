@@ -181,3 +181,10 @@
   .reel-strip.is-auto .reel-clone{display:block}
   .reel-strip.is-auto .reel-panel:first-child{margin-left:0}
 }
+
+/* game day video: fades in after the Big 3 */
+.clip{background:#03172c;line-height:0}
+.clip-in{opacity:0;transform:scale(.96);transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.23,1,.32,1)}
+.clip-in.arrived,.clip-in:not(.arrival){opacity:1;transform:none}
+.clip video{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover}
+@media(prefers-reduced-motion:reduce){.clip-in{transition:none;opacity:1;transform:none}}

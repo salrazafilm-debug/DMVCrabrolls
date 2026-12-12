@@ -17,7 +17,7 @@ const ticker = document.querySelector('.dmv-ticker');
 window.addEventListener('scroll', () => { ticker.style.opacity = String(Math.max(0, 1 - Math.max(0, -ticker.getBoundingClientRect().top) / 140)); }, {passive:true});
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
   const observer = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('arrived'); observer.unobserve(e.target); } }), {threshold:0.12});
-  document.querySelectorAll('.boss-in,.reel,.crew-in,.cater-in').forEach(el => {el.classList.add('arrival'); observer.observe(el);});
+  document.querySelectorAll('.boss-in,.reel,.crew-in,.cater-in,.clip-in').forEach(el => {el.classList.add('arrival'); observer.observe(el);});
 }
 // Reel on phones: the strip glides through the photos on its own, loops seamlessly,
 // pauses while the visitor touches it, and picks back up a moment after.
@@ -66,3 +66,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
 /* owner fun fact: tap to open the classified card */
 (function(){var f=document.querySelector('.boss-fact');if(!f)return;var b=f.querySelector('.bf-btn'),c=f.querySelector('.bf-card');
 b.addEventListener('click',function(){c.hidden=false;f.classList.add('is-open');b.setAttribute('aria-expanded','true');c.setAttribute('tabindex','-1');c.focus({preventScroll:true});});})();
+
+/* game day video: play only while on screen */
+(function(){var v=document.querySelector('.clip video');if(!v||!('IntersectionObserver' in window))return;
+new IntersectionObserver(function(e){if(e[0].isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){});}else v.pause();},{threshold:.25}).observe(v);})();
