@@ -318,3 +318,5 @@
 @media(max-width:760px){.boss-stack{margin-top:-18px}}
 /* hero tray is a squarer cutout than the old box: give it a bit more room */
 @media(min-width:801px){.home-d{--fw:min(52vw,80svh,700px)}}
+/* hero headline always sits in front of the food */
+.home-d .hd-line1,.home-d .hd-c{z-index:5}
