@@ -368,3 +368,7 @@
   .cp-stamp{width:86px;height:86px;font-size:13px;left:auto;right:6px;top:-10px}
   .cater-form{transform:none}
 }
+.cater-pics .cp-a{object-position:40% 30%}
+.cater-pics .cp-b{object-position:50% 24%}
+.cater-form::before{display:none}
+.cater-pics .cp-b{object-position:50% 20%}
