@@ -316,3 +316,5 @@
 .boss-photo::before{display:none}
 .boss-stack{margin-top:calc(-1 * clamp(10px,1.4vw,18px))}
 @media(max-width:760px){.boss-stack{margin-top:-18px}}
+/* hero tray is a squarer cutout than the old box: give it a bit more room */
+@media(min-width:801px){.home-d{--fw:min(52vw,80svh,700px)}}
