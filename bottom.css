@@ -320,3 +320,6 @@
 @media(min-width:801px){.home-d{--fw:min(52vw,80svh,700px)}}
 /* hero headline always sits in front of the food */
 .home-d .hd-line1,.home-d .hd-c{z-index:5}
+/* smaller tray, headline overlaps it */
+@media(min-width:801px){.home-d{--fw:min(44vw,68svh,600px)}.home-d-plate{margin-top:calc(var(--fs) * -.42)}.home-d .hd-c{margin-top:calc(var(--fs) * -.95)}}
+@media(max-width:800px){.home-d-plate{width:min(80vw,440px);margin-top:min(-15vw,-60px)}.home-d .hd-c{margin-top:min(-14vw,-56px)}}
