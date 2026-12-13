@@ -330,8 +330,7 @@
 @media(min-width:761px){.crew-photos{align-items:stretch}.crew-photos img{height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 35%}}
 /* performance: no blend layer over the playing video, no filters on looping images */
 .cine::after{mix-blend-mode:normal;opacity:.05}
-.reel-panel img{filter:none;will-change:transform}
-.home-d-food{will-change:transform}
+.reel-panel img{filter:none}
 @media(min-width:761px){.boss{padding-bottom:clamp(48px,5vw,72px)}}
 /* ===== Catering redesign: dark game-day section, photo stack, order-ticket form ===== */
 .cater{position:relative;overflow:hidden;color:#fff4dd;background:radial-gradient(60% 50% at 85% 20%,rgba(140,20,32,.35),transparent 70%),radial-gradient(50% 40% at 10% 90%,rgba(20,62,104,.45),transparent 70%),#03172c}
