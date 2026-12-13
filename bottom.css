@@ -375,3 +375,25 @@
 /* simple banner sticker in the photo stack's open corner */
 .cp-stamp{left:auto;right:-2%;top:10%;width:auto;height:auto;display:block;padding:12px 22px 11px;border-radius:3px;background:#ffca27;color:#03172c;font:400 clamp(18px,1.7vw,24px)/1 var(--display);letter-spacing:.06em;white-space:nowrap;transform:rotate(-5deg);box-shadow:0 12px 24px rgba(0,0,0,.4)}
 @media(max-width:760px){.cp-stamp{width:auto;height:auto;right:0;top:6%;font-size:16px;padding:9px 16px 8px}}
+/* ===== Round: smaller logo, hero text clear of food, fun fact pill, gallery glow ===== */
+.brand-mark{height:46px}
+@media(max-width:760px){.home-d-logo{height:44px;top:-74px}}
+@media(min-width:801px){.home-d{--fs:min(4.6vw,7.5svh,76px)}.home-d-plate{margin-top:calc(var(--fs) * -.05)}.home-d-tag{--tag-fs:20px;margin-bottom:6px}}
+@media(max-width:800px){.home-d .hd-b{font-size:min(19vw,90px)}.home-d .hd-a{font-size:min(8.5vw,40px)}.home-d-tag{--tag-fs:12px;margin-bottom:2px}.home-d-plate{margin-top:min(-4vw,-14px)}}
+/* fun fact: gold pill with a shine sweep */
+.bf-btn{position:relative;overflow:hidden;justify-content:flex-start;gap:14px;background:linear-gradient(180deg,#ffd54f,#ffca27 55%,#f0b400);border:0;border-radius:999px;color:#03172c;padding:14px 22px 14px 14px;box-shadow:0 10px 28px -10px rgba(255,202,39,.7),inset 0 -3px 0 rgba(140,20,32,.25)}
+.bf-btn .bf-txt{flex:1;text-align:left;font:400 clamp(18px,1.6vw,22px)/1 var(--display);letter-spacing:.06em;text-transform:uppercase}
+.bf-q{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#03172c;color:#ffca27;font:400 22px/1 var(--display);animation:bf-pop 2.6s ease-in-out 1.2s infinite}
+.bf-btn .bf-chev{color:#03172c}
+.bf-btn::after{content:'';position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-20deg);animation:bf-shine 3.6s ease-in-out 1s infinite;pointer-events:none}
+.bf-btn:hover{transform:translateY(-2px) scale(1.01);box-shadow:0 16px 34px -10px rgba(255,202,39,.85),inset 0 -3px 0 rgba(140,20,32,.25)}
+@keyframes bf-shine{0%,55%{left:-60%}100%{left:130%}}
+@keyframes bf-pop{0%,80%,100%{transform:none}88%{transform:scale(1.15) rotate(-10deg)}}
+@media(max-width:760px){.bf-btn{padding:10px 16px 10px 10px;gap:10px}.bf-q{width:30px;height:30px;font-size:18px}.bf-btn .bf-txt{font-size:16px}}
+/* gallery glow */
+.feast-head h2{text-shadow:0 0 18px rgba(255,202,39,.35),0 0 42px rgba(255,202,39,.18)}
+.feast-kicker{text-shadow:0 0 12px rgba(255,202,39,.6)}
+.feast-tile span{box-shadow:0 0 16px rgba(255,202,39,.55),0 0 2px rgba(255,202,39,.9)}
+@media(hover:hover){.feast-tile:hover span{box-shadow:0 0 24px rgba(255,202,39,.85),0 0 3px #ffca27}}
+@media(prefers-reduced-motion:reduce){.bf-btn::after,.bf-q{animation:none}}
+@media(max-width:800px){.home-d-plate{margin-top:0}}
