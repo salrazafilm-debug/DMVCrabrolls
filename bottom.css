@@ -397,3 +397,7 @@
 .hero-food-link{display:none}
 @media(min-width:801px){.home-d-stack{justify-content:flex-start;padding-top:92px}}
 @media(max-width:800px){.home-d{padding-top:72px}.home-d-logo{top:-65px}}
+/* hero headline group ~12% smaller, same proportions, a bit higher */
+@media(min-width:801px){.home-d{--fs:min(4.85vw,7.9svh,81px)}.home-d-stack{padding-top:78px}}
+@media(max-width:800px){.home-d{padding-top:60px}.home-d-logo{top:-53px}.home-d .hd-b{font-size:min(20.2vw,95px)}.home-d .hd-a{font-size:min(8.8vw,40px)}.home-d .hd-c{font-size:min(9.2vw,40px);margin-top:min(-12.3vw,-49px)}.home-d-plate{margin-top:min(-13.2vw,-53px)}.home-d-tag{--tag-fs:11.5px}}
+@media(min-width:801px){.home-d-stack{padding-top:90px}}
