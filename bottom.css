@@ -402,3 +402,12 @@
 @media(max-width:800px){.home-d{padding-top:60px}.home-d-logo{top:-53px}.home-d .hd-b{font-size:min(20.2vw,95px)}.home-d .hd-a{font-size:min(8.8vw,40px)}.home-d .hd-c{font-size:min(9.2vw,40px);margin-top:min(-12.3vw,-49px)}.home-d-plate{margin-top:min(-13.2vw,-53px)}.home-d-tag{--tag-fs:11.5px}}
 @media(min-width:801px){.home-d-stack{padding-top:90px}}
 @media(max-width:800px){.home-d-plate{margin-top:min(-5.4vw,-20px)}}
+/* ===== "IN THE LAND" cartoon scream: letters climb and grow, LAND pops and shakes ===== */
+.home-d .hd-c.hd-scream{transform:skewX(-8deg) rotate(-6deg);transform-origin:50% 60%}
+.home-d .hd-scream .ch{font-size:calc(1em * (.78 + var(--k) * .055));vertical-align:baseline;transform-origin:50% 90%}
+.home-d .hd-scream .w:last-child .ch{color:#ffd54f;text-shadow:0 .05em 0 #8f0a17,0 .09em 0 #5a0610,0 .12em .4em rgba(0,0,0,.65)}
+.home-d.hd-go .hd-scream .ch{animation:scream-pop .55s cubic-bezier(.3,1.8,.5,1) both;animation-delay:calc(1.3s + var(--k) * 75ms)}
+.home-d.hd-go .hd-scream .w:last-child .wi{animation:land-boom 4.5s ease-out calc(1.3s + var(--n) * 75ms + .25s) infinite;transform-origin:50% 80%}
+@keyframes scream-pop{0%{opacity:0;transform:translateY(.5em) scale(.3)}60%{opacity:1;transform:translateY(-.12em) scale(1.18)}100%{opacity:1;transform:none}}
+@keyframes land-boom{0%{transform:scale(1)}6%{transform:scale(1.22) rotate(-3deg)}10%{transform:scale(1.12) rotate(4deg) translateX(.02em)}14%{transform:scale(1.15) rotate(-4deg) translateX(-.02em)}18%{transform:scale(1.1) rotate(3deg)}22%{transform:scale(1.12) rotate(-2deg)}28%,100%{transform:scale(1.08) rotate(0)}}
+@media(prefers-reduced-motion:reduce){.home-d.hd-go .hd-scream .ch,.home-d.hd-go .hd-scream .w:last-child .wi{animation:none}}

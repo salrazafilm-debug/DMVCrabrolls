@@ -78,3 +78,10 @@ calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function next(){if(busy)return;busy=true;var top=cards[front];if(!calm)top.classList.add('is-toss');
 setTimeout(function(){top.classList.remove('is-toss');front=(front+1)%n;cards.forEach(function(c,i){c.dataset.pos=(i-front+n)%n;});if(out)out.textContent=(front+1)+' / '+n;busy=false;},calm?0:260);}
 w.addEventListener('click',next);if(btn)btn.addEventListener('click',next);})();
+// "IN THE LAND" scream: number each letter so they can grow left to right.
+(function(){
+  var chs = document.querySelectorAll('.home-d .hd-c .ch');
+  chs.forEach(function(c, k){ c.style.setProperty('--k', k); });
+  var c = document.querySelector('.home-d .hd-c');
+  if (c) { c.style.setProperty('--n', chs.length); c.classList.add('hd-scream'); }
+})();
