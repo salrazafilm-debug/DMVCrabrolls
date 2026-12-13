@@ -425,3 +425,8 @@
 .home-d.hd-go .hd-scream .ch.xd{animation:dd-rise .7s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(1.3s + 8 * 75ms + (var(--k) - 8) * 220ms)}
 .home-d .hd-scream .xbang{margin-left:.04em;rotate:8deg}
 @keyframes dd-rise{0%{opacity:0;transform:translateY(.45em) scale(.55)}65%{opacity:1;transform:translateY(-.08em) scale(1.08)}100%{opacity:1;transform:none}}
+/* stacked: small "IN THE" on top, big growing "LANDDD!" underneath */
+.home-d .hd-c.hd-scream{text-align:center;line-height:.86}
+.home-d .hd-scream .w:not(:last-child) .ch{font-size:.62em}
+.home-d .hd-scream .w:last-child{display:block;margin:-.04em 0 0}
+.home-d .hd-scream .w:last-child .ch{font-size:calc(1em * (1.08 + (var(--k) - 5) * .045))}
