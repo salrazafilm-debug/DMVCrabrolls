@@ -326,3 +326,10 @@
 /* headline words a bit smaller */
 @media(min-width:801px){.home-d{--fs:min(5.5vw,9svh,92px)}}
 @media(max-width:800px){.home-d .hd-b{font-size:min(23vw,108px)}.home-d .hd-a{font-size:min(10vw,46px)}.home-d .hd-c{font-size:min(10.5vw,46px)}}
+/* desktop cleanup: equal team photos */
+@media(min-width:761px){.crew-photos{align-items:stretch}.crew-photos img{height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 35%}}
+/* performance: no blend layer over the playing video, no filters on looping images */
+.cine::after{mix-blend-mode:normal;opacity:.05}
+.reel-panel img{filter:none;will-change:transform}
+.home-d-food{will-change:transform}
+@media(min-width:761px){.boss{padding-bottom:clamp(48px,5vw,72px)}}
