@@ -17,7 +17,7 @@ const ticker = document.querySelector('.dmv-ticker');
 window.addEventListener('scroll', () => { ticker.style.opacity = String(Math.max(0, 1 - Math.max(0, -ticker.getBoundingClientRect().top) / 140)); }, {passive:true});
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
   const observer = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('arrived'); observer.unobserve(e.target); } }), {threshold:0.12});
-  document.querySelectorAll('.boss-in,.reel,.crew-in,.cater-in,.clip-in').forEach(el => {el.classList.add('arrival'); observer.observe(el);});
+  document.querySelectorAll('.boss-in,.reel,.crew-in,.cater-in,.clip-in,.feast-in').forEach(el => {el.classList.add('arrival'); observer.observe(el);});
 }
 // Reel on phones: the strip glides through the photos on its own, loops seamlessly,
 // pauses while the visitor touches it, and picks back up a moment after.
@@ -74,3 +74,11 @@ var onScreen=true;function go(){if(onScreen&&v.paused){var p=v.play();if(p&&p.ca
 go();v.addEventListener('canplay',go);
 ['touchstart','pointerdown','scroll'].forEach(function(t){window.addEventListener(t,go,{passive:true});});
 if('IntersectionObserver' in window)new IntersectionObserver(function(e){onScreen=e[0].isIntersecting;if(onScreen)go();else v.pause();},{threshold:.15}).observe(v);})();
+
+// Chef James photo stack: tap the photos (or the button) to send the front one to the back
+(function(){var w=document.querySelector('[data-shuffle]');if(!w)return;
+var cards=[].slice.call(w.querySelectorAll('.boss-photo')),btn=document.querySelector('.boss-shuffle'),out=btn&&btn.querySelector('span'),n=cards.length,front=0,busy=false,
+calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function next(){if(busy)return;busy=true;var top=cards[front];if(!calm)top.classList.add('is-toss');
+setTimeout(function(){top.classList.remove('is-toss');front=(front+1)%n;cards.forEach(function(c,i){c.dataset.pos=(i-front+n)%n;});if(out)out.textContent=(front+1)+' / '+n;busy=false;},calm?0:260);}
+w.addEventListener('click',next);if(btn)btn.addEventListener('click',next);})();
