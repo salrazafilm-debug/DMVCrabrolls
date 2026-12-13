@@ -245,3 +245,46 @@
 .crew-photos{grid-template-columns:repeat(2,minmax(0,440px))}
 .crew-photos figure{overflow:hidden;border-radius:4px}
 @media(max-width:560px){.crew-photos{gap:10px}}
+
+/* ---------- Phones: compact layout ---------- */
+@media(max-width:760px){
+  /* intro: logo sits top left, level with the menu button */
+  .home-d{padding-top:88px}
+  .home-d-logo{position:absolute;top:-81px;left:16px;width:auto;height:58px;margin:0}
+  /* owner: small photo stack left, name and copy right */
+  .boss{padding:6px 16px 40px}
+  .boss-seam{height:64px}
+  .boss-in{grid-template-columns:40% minmax(0,1fr);grid-template-rows:auto auto auto 1fr auto;gap:0 16px;align-items:start}
+  .boss-stack{grid-column:1;grid-row:1/5;max-width:none;margin-top:-6px}
+  .boss-photo{padding:6px 6px 0}
+  .boss-photo::before{top:-8px;width:52px;height:15px}
+  .boss-photo figcaption{padding:8px 2px 9px;font-size:9px;letter-spacing:.08em}
+  .boss-photo[data-pos="1"]{transform:translate(-9%,4%) rotate(-8deg) scale(.9)}
+  .boss-photo[data-pos="2"]{transform:translate(9%,-3%) rotate(7deg) scale(.88)}
+  .boss-shuffle{margin-top:14px;padding:7px 10px;gap:6px;font-size:10px;letter-spacing:.1em}
+  .boss-copy{display:contents}
+  .boss-kicker{grid-column:2;grid-row:1;margin:8px 0 8px;font-size:13px}
+  .boss-copy h2{grid-column:2;grid-row:2;margin:0 0 10px;font-size:44px;line-height:.92}
+  .boss-text{grid-column:2;grid-row:3;margin:0;font-size:14px;line-height:1.5}
+  .boss-fact{grid-column:1/-1;grid-row:5;margin-top:22px}
+  .bf-btn{padding:14px 18px;gap:12px;font-size:18px;border-radius:12px}
+  .bf-tick{height:20px}
+  .bf-card{padding:20px 18px}
+  .bf-head{font-size:26px}
+  .bf-text{font-size:15px}
+  .bf-stamp{font-size:14px;top:-16px}
+  /* food gallery: one tall photo, two small beside it */
+  .feast{padding:36px 16px 40px}
+  .feast-head{gap:6px;margin-bottom:18px}
+  .feast-kicker{font-size:13px}
+  .feast-head h2{font-size:46px}
+  .feast-sub{font-size:14px;padding-left:12px}
+  .feast-grid{grid-template-columns:1.15fr 1fr;grid-template-rows:repeat(2,40vw);gap:8px}
+  .feast-tile.extra{display:none}
+  .feast-col .feast-tile,.feast-col.fill .feast-tile,.feast-col.fixed .feast-tile{aspect-ratio:auto;height:100%}
+  .feast-tile.lead{grid-column:1;grid-row:1/3;aspect-ratio:auto!important}
+  .feast-tile span{left:8px;bottom:8px;font-size:11px;padding:6px 8px 5px}
+  /* team: tighter */
+  .crew{padding:40px 16px 44px}
+  .crew h2{font-size:46px;margin-bottom:18px}
+}
