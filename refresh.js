@@ -81,7 +81,7 @@ w.addEventListener('click',next);if(btn)btn.addEventListener('click',next);})();
 // "IN THE LAND" scream: number each letter so they can grow left to right.
 (function(){
   var land = document.querySelector('.home-d .hd-c .w:last-child .wi');
-  if (land && !land.querySelector('.xd')) { for (var x = 0; x < 2; x++) { var d = document.createElement('span'); d.className = 'ch xd'; d.textContent = 'D'; d.setAttribute('aria-hidden', 'true'); land.appendChild(d); } }
+  if (land && !land.querySelector('.xd')) { land.lastElementChild.classList.add('xd'); for (var x = 0; x < 3; x++) { var d = document.createElement('span'); d.className = x < 2 ? 'ch xd' : 'ch xd xbang'; d.textContent = x < 2 ? 'D' : '!'; d.setAttribute('aria-hidden', 'true'); land.appendChild(d); } }
   var chs = document.querySelectorAll('.home-d .hd-c .ch');
   chs.forEach(function(c, k){ c.style.setProperty('--k', k); });
   var c = document.querySelector('.home-d .hd-c');
