@@ -312,3 +312,7 @@
 .boss-seam path[fill="url(#seam-gold)"],.clip-seam path[fill="url(#cs-gold)"]{animation:seam-glint 5s ease-in-out 2s infinite}
 @keyframes seam-glint{0%,100%{opacity:1}50%{opacity:.72}}
 @media(prefers-reduced-motion:reduce){.clip .clip-seam{clip-path:none!important;transition:none}.boss-seam path,.clip-seam path{animation:none}}
+/* no tape; the stack just nudges up over the video edge */
+.boss-photo::before{display:none}
+.boss-stack{margin-top:calc(-1 * clamp(10px,1.4vw,18px))}
+@media(max-width:760px){.boss-stack{margin-top:-18px}}
