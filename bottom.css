@@ -333,3 +333,38 @@
 .reel-panel img{filter:none;will-change:transform}
 .home-d-food{will-change:transform}
 @media(min-width:761px){.boss{padding-bottom:clamp(48px,5vw,72px)}}
+/* ===== Catering redesign: dark game-day section, photo stack, order-ticket form ===== */
+.cater{position:relative;overflow:hidden;color:#fff4dd;background:radial-gradient(60% 50% at 85% 20%,rgba(140,20,32,.35),transparent 70%),radial-gradient(50% 40% at 10% 90%,rgba(20,62,104,.45),transparent 70%),#03172c}
+.cater::before{content:'';position:absolute;inset:0;pointer-events:none;background:url(assets/print-grain.svg) 0 0/240px 240px;opacity:.06}
+.cater-in{position:relative}
+.cater-title{color:transparent;-webkit-text-stroke:2px #ffca27;text-stroke:2px #ffca27;line-height:.82}
+.cater-title span{color:#ed0718;-webkit-text-stroke:0}
+.cater-types{border-color:rgba(255,202,39,.22)}
+.cater-types li+li{border-left-color:rgba(255,202,39,.22)}
+.cater-types .ct-icon{background:rgba(255,202,39,.12)!important;color:#ffca27!important}
+.cater-types li:hover .ct-icon{background:#ed0718!important;color:#fff!important}
+.cater-types .ct-label{color:#fff4dd}
+.cater-lead{color:#fff4dd}
+.cater-lead em{color:#ffca27}
+.cater-copy p:not(.cater-lead){color:#b6c4d0}
+.cater-pics{position:relative;height:clamp(260px,28vw,360px);margin:0 0 34px}
+.cater-pics img{position:absolute;display:block;object-fit:cover;border:6px solid #fff4dd;border-radius:4px;box-shadow:0 22px 40px rgba(0,0,0,.45);transition:transform .5s cubic-bezier(.23,1,.32,1)}
+.cater-pics .cp-a{left:0;top:0;width:58%;height:100%;transform:rotate(-4deg)}
+.cater-pics .cp-b{right:2%;bottom:-4%;width:50%;height:72%;transform:rotate(5deg)}
+@media(hover:hover){.cater-pics:hover .cp-a{transform:rotate(-6deg) translateY(-6px)}.cater-pics:hover .cp-b{transform:rotate(7deg) translateY(-6px)}}
+.cp-stamp{position:absolute;left:46%;top:-14px;z-index:2;display:grid;place-items:center;text-align:center;width:112px;height:112px;border-radius:50%;background:#ed0718;color:#fff4dd;font:400 17px/1 var(--display);text-transform:uppercase;letter-spacing:.04em;transform:rotate(12deg);box-shadow:0 0 0 4px #03172c,0 0 0 6px #ffca27}
+.cp-stamp b{display:block;margin-top:4px;font-size:10px;color:#ffca27;letter-spacing:.2em}
+.cater-form{position:relative;background:#fff4dd;color:#171313;padding:30px clamp(22px,3vw,40px) 34px;border-radius:6px;box-shadow:0 30px 60px rgba(0,0,0,.4);transform:rotate(1deg);
+  -webkit-mask:radial-gradient(circle 9px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;
+  mask:radial-gradient(circle 9px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
+.cater-form::before{content:'';position:absolute;left:0;right:0;top:0;height:8px;border-radius:6px 6px 0 0;background:repeating-linear-gradient(90deg,#ed0718 0 22px,#ffca27 22px 44px,#03172c 44px 66px)}
+.cf-head{display:flex;justify-content:space-between;align-items:baseline;margin:6px 0 22px;padding-bottom:14px;border-bottom:2px dashed rgba(23,19,19,.25);font:400 26px/1 var(--display);text-transform:uppercase}
+.cf-head b{font:700 13px var(--label);letter-spacing:.2em;color:#a82025}
+.cater-form .cat-submit{background:#ed0718!important;color:#fff!important;border-radius:999px!important}
+.cater-form .cat-submit:hover{background:#03172c!important}
+@media(max-width:760px){
+  .cater-title{-webkit-text-stroke:1.5px #ffca27}
+  .cater-pics{height:230px;margin-bottom:26px}
+  .cp-stamp{width:86px;height:86px;font-size:13px;left:auto;right:6px;top:-10px}
+  .cater-form{transform:none}
+}
