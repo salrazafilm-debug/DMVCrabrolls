@@ -287,3 +287,19 @@
   .crew-photos img{aspect-ratio:auto;height:auto;object-fit:contain}
   .boss-stack{margin-top:-40px}
 }
+
+/* ---------- Finishing details ---------- */
+/* swoosh lines sweep in across the video edge */
+.boss:has(.boss-in.arrival) .boss-seam{clip-path:inset(0 100% 0 0);transition:clip-path 1.4s cubic-bezier(.65,0,.25,1) .15s}
+.boss:has(.boss-in.arrived) .boss-seam{clip-path:inset(0 0 0 0)}
+/* fun fact chevron nudges now and then to invite a tap */
+.bf-chev{animation:bf-nudge 2.8s ease-in-out 1.5s infinite}
+@keyframes bf-nudge{0%,70%,100%{transform:none}80%{transform:translateY(4px)}90%{transform:translateY(-1px)}}
+/* gallery labels catch a quick light sweep on hover */
+.feast-tile span{overflow:hidden}
+.feast-tile span::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%)}
+@media(hover:hover){.feast-tile:hover span::after{transform:translateX(120%);transition:transform .7s ease}}
+/* team photos lift slightly on hover */
+.crew-photos img{transition:transform .8s cubic-bezier(.23,1,.32,1)}
+@media(hover:hover){.crew-photos figure:hover img{transform:scale(1.04)}}
+@media(prefers-reduced-motion:reduce){.boss .boss-seam{clip-path:none!important;transition:none}.bf-chev{animation:none}}
