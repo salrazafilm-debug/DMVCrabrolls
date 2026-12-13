@@ -372,3 +372,6 @@
 .cater-pics .cp-b{object-position:50% 24%}
 .cater-form::before{display:none}
 .cater-pics .cp-b{object-position:50% 20%}
+/* simple banner sticker in the photo stack's open corner */
+.cp-stamp{left:auto;right:-2%;top:10%;width:auto;height:auto;display:block;padding:12px 22px 11px;border-radius:3px;background:#ffca27;color:#03172c;font:400 clamp(18px,1.7vw,24px)/1 var(--display);letter-spacing:.06em;white-space:nowrap;transform:rotate(-5deg);box-shadow:0 12px 24px rgba(0,0,0,.4)}
+@media(max-width:760px){.cp-stamp{width:auto;height:auto;right:0;top:6%;font-size:16px;padding:9px 16px 8px}}
