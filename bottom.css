@@ -91,7 +91,7 @@
 
 /* ---------- Meet the owner ---------- */
 /* video + owner read as one dark, cinematic block: shared grain, faded seam, brand swooshes */
-.cine{position:relative;isolation:isolate;background:#03172c}
+.cine{position:relative;z-index:4;isolation:isolate;background:#03172c}
 .cine::after{content:'';position:absolute;inset:0;z-index:6;pointer-events:none;background:url(assets/print-grain.svg) 0 0/240px 240px;opacity:.1;mix-blend-mode:overlay}
 .boss{position:relative;z-index:1;overflow-x:clip;color:#fff4dd;padding:clamp(4px,1.6vw,20px) max(6vw,24px) clamp(64px,7vw,104px);background:radial-gradient(48% 42% at 76% 62%,rgba(20,62,104,.34),rgba(20,62,104,0) 100%),linear-gradient(180deg,#03172c 0,#020f1f 58%,#020b17 100%)}
 .boss-seam{position:absolute;left:0;top:0;z-index:2;display:block;width:100%;height:clamp(84px,15vw,230px);transform:translateY(-75%);pointer-events:none}
@@ -254,9 +254,9 @@
   .boss{padding:10px 16px 40px}
   .boss-seam{height:70px}
   .boss-in{grid-template-columns:40% minmax(0,1fr);grid-template-rows:auto auto auto 1fr auto;gap:0 16px;align-items:start}
-  .boss-stack{grid-column:1;grid-row:1/5;max-width:none;margin-top:6px}
+  .boss-stack{grid-column:1;grid-row:1/5;max-width:none;margin-top:-10px}
   .boss-photo{padding:6px 6px 0}
-  .boss-photo::before{top:-19px;width:64px;height:26px}
+  .boss-photo::before{top:-30px;width:64px;height:24px}
   .boss-photo figcaption{padding:8px 2px 9px;font-size:9px;letter-spacing:.08em}
   .boss-photo[data-pos="1"]{transform:translate(-9%,4%) rotate(-8deg) scale(.9)}
   .boss-photo[data-pos="2"]{transform:translate(9%,-3%) rotate(7deg) scale(.88)}
@@ -302,3 +302,13 @@
 .crew-photos img{transition:transform .8s cubic-bezier(.23,1,.32,1)}
 @media(hover:hover){.crew-photos figure:hover img{transform:scale(1.04)}}
 @media(prefers-reduced-motion:reduce){.boss .boss-seam{clip-path:none!important;transition:none}.bf-chev{animation:none}}
+
+/* lines bridging the Big 3 into the video */
+.clip-seam{position:absolute;left:0;top:0;z-index:3;display:block;width:100%;height:clamp(70px,12vw,190px);transform:translateY(-50%);pointer-events:none}
+.clip:has(.clip-in.arrival) .clip-seam{clip-path:inset(0 0 0 100%);transition:clip-path 1.4s cubic-bezier(.65,0,.25,1) .2s}
+.clip:has(.clip-in.arrived) .clip-seam{clip-path:inset(0 0 0 0)}
+/* slow light glint that travels along the gold ribbons */
+.boss-seam,.clip-seam{-webkit-mask-image:none}
+.boss-seam path[fill="url(#seam-gold)"],.clip-seam path[fill="url(#cs-gold)"]{animation:seam-glint 5s ease-in-out 2s infinite}
+@keyframes seam-glint{0%,100%{opacity:1}50%{opacity:.72}}
+@media(prefers-reduced-motion:reduce){.clip .clip-seam{clip-path:none!important;transition:none}.boss-seam path,.clip-seam path{animation:none}}
