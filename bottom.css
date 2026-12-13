@@ -200,7 +200,6 @@
 .clip-in{position:relative;opacity:0;transform:scale(.96);transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.23,1,.32,1)}
 .clip-in.arrived,.clip-in:not(.arrival){opacity:1;transform:none}
 .clip video{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover}
-.clip-in::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:40%;pointer-events:none;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);-webkit-mask-image:linear-gradient(180deg,transparent,#000 70%);mask-image:linear-gradient(180deg,transparent,#000 70%);background:linear-gradient(180deg,rgba(3,23,44,0) 0%,rgba(3,23,44,.22) 35%,rgba(3,23,44,.6) 70%,#03172c 100%)}
 @media(prefers-reduced-motion:reduce){.clip-in{transition:none;opacity:1;transform:none}}
 @media(max-width:900px){
   .boss-in{grid-template-columns:1fr;gap:36px}
