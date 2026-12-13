@@ -411,3 +411,12 @@
 @keyframes scream-pop{0%{opacity:0;transform:translateY(.5em) scale(.3)}60%{opacity:1;transform:translateY(-.12em) scale(1.18)}100%{opacity:1;transform:none}}
 @keyframes land-boom{0%{transform:scale(1)}6%{transform:scale(1.22) rotate(-3deg)}10%{transform:scale(1.12) rotate(4deg) translateX(.02em)}14%{transform:scale(1.15) rotate(-4deg) translateX(-.02em)}18%{transform:scale(1.1) rotate(3deg)}22%{transform:scale(1.12) rotate(-2deg)}28%,100%{transform:scale(1.08) rotate(0)}}
 @media(prefers-reduced-motion:reduce){.home-d.hd-go .hd-scream .ch,.home-d.hd-go .hd-scream .w:last-child .wi{animation:none}}
+/* extra DD: slam in after LAND with a cartoon BAM, then the whole word shakes */
+.home-d .hd-scream .ch{font-size:calc(1em * (.8 + var(--k) * .045))}
+.home-d.hd-go .hd-scream .xd{animation:dd-bam .6s cubic-bezier(.2,2.2,.4,1) both;animation-delay:calc(1.3s + var(--k) * 75ms + (var(--k) - 8) * 260ms)}
+.home-d .hd-scream .xd{color:#ff3b30;text-shadow:0 .05em 0 #5a0610,0 .1em 0 #2a0308,0 0 .35em rgba(237,7,24,.55)}
+@keyframes dd-bam{0%{opacity:0;transform:scale(2.6) rotate(-25deg) translateY(-.3em)}45%{opacity:1;transform:scale(.8) rotate(8deg)}70%{transform:scale(1.15) rotate(-4deg)}100%{opacity:1;transform:none}}
+.home-d.hd-go .hd-scream .w:last-child .wi{animation-delay:calc(1.3s + var(--n) * 75ms + 800ms)}
+@media(prefers-reduced-motion:reduce){.home-d.hd-go .hd-scream .xd{animation:none}}
+.home-d .hd-scream .w:last-child{margin-left:.18em}
+.home-d .hd-scream .w:last-child .ch.xd{color:#ff3b30;text-shadow:0 .05em 0 #5a0610,0 .1em 0 #2a0308,0 0 .35em rgba(237,7,24,.55)}

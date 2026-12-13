@@ -80,6 +80,8 @@ setTimeout(function(){top.classList.remove('is-toss');front=(front+1)%n;cards.fo
 w.addEventListener('click',next);if(btn)btn.addEventListener('click',next);})();
 // "IN THE LAND" scream: number each letter so they can grow left to right.
 (function(){
+  var land = document.querySelector('.home-d .hd-c .w:last-child .wi');
+  if (land && !land.querySelector('.xd')) { for (var x = 0; x < 2; x++) { var d = document.createElement('span'); d.className = 'ch xd'; d.textContent = 'D'; d.setAttribute('aria-hidden', 'true'); land.appendChild(d); } }
   var chs = document.querySelectorAll('.home-d .hd-c .ch');
   chs.forEach(function(c, k){ c.style.setProperty('--k', k); });
   var c = document.querySelector('.home-d .hd-c');
