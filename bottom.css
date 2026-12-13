@@ -393,3 +393,7 @@
 .feast-tile span{box-shadow:0 0 16px rgba(255,202,39,.55),0 0 2px rgba(255,202,39,.9)}
 @media(hover:hover){.feast-tile:hover span{box-shadow:0 0 24px rgba(255,202,39,.85),0 0 3px #ffca27}}
 @media(prefers-reduced-motion:reduce){.bf-btn::after,.bf-q{animation:none}}
+/* hero: no food link, headline sits higher */
+.hero-food-link{display:none}
+@media(min-width:801px){.home-d-stack{justify-content:flex-start;padding-top:92px}}
+@media(max-width:800px){.home-d{padding-top:72px}.home-d-logo{top:-65px}}

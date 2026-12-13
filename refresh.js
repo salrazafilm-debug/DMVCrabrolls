@@ -1,10 +1,6 @@
 // A compact brand refresh, shared by desktop and phone.
 const foodPrompt = document.querySelector('.menu-kicker');
 if (foodPrompt) {
-  const link = document.createElement('a');
-  link.className = 'hero-food-link'; link.href = '#menu';
-  link.textContent = 'SEE OUR FOOD';
-  document.querySelector('.home-d-stack').append(link);
   foodPrompt.remove();
 }
 document.querySelector('#quick-inquiry').addEventListener('submit', e => {
