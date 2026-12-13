@@ -45,13 +45,20 @@
   let paused = false;
   // Measure from wherever the phone is held when tilt starts, so any comfortable angle works.
   let base = null;
+  // Moderate tilt: a few degrees each way, eased so it glides instead of snapping.
+  let rx = 0, ry = 0, targetX = 0, targetY = 0, raf = 0;
+  const glide = () => {
+    rx += (targetX - rx) * 0.18; ry += (targetY - ry) * 0.18;
+    ticket.style.setProperty('--ticket-rx', `${rx.toFixed(2)}deg`);
+    ticket.style.setProperty('--ticket-ry', `${ry.toFixed(2)}deg`);
+    raf = Math.abs(targetX - rx) + Math.abs(targetY - ry) > 0.05 ? requestAnimationFrame(glide) : 0;
+  };
   const onTilt = event => {
     if (paused || reducedMotion.matches || event.gamma == null) return;
     if (!base) base = { beta: event.beta, gamma: event.gamma };
-    const ry = clamp((event.gamma - base.gamma) * 1.25, 150);
-    const rx = clamp((event.beta - base.beta) * -1, 75);
-    ticket.style.setProperty('--ticket-rx', `${rx.toFixed(2)}deg`);
-    ticket.style.setProperty('--ticket-ry', `${ry.toFixed(2)}deg`);
+    targetY = clamp((event.gamma - base.gamma) * 0.45, 10);
+    targetX = clamp((event.beta - base.beta) * -0.35, 7);
+    if (!raf) raf = requestAnimationFrame(glide);
   };
   const listen = () => {
     if (listening) return;
@@ -59,16 +66,20 @@
     window.addEventListener('deviceorientation', onTilt);
     if (tiltButton) tiltButton.hidden = true;
   };
-  // Phones: no tilt. The ticket hovers in place instead.
+  // Phones only. iPhones need a tap on "Turn on tilt" to grant motion access; Android just starts.
   const touchOnly = matchMedia('(hover: none)').matches;
-  if (touchOnly) { /* skip sensor setup */ } else if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
-    if (tiltButton && matchMedia('(hover: none)').matches) {
-      tiltButton.hidden = false;
-      tiltButton.addEventListener('click', async () => {
-        try {
-          if (await DeviceOrientationEvent.requestPermission() === 'granted') listen();
-        } catch { /* permission not available here; the ticket stays still */ }
-      });
+  if (touchOnly && !reducedMotion.matches && 'DeviceOrientationEvent' in window) {
+    if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+      if (tiltButton) {
+        tiltButton.hidden = false;
+        tiltButton.addEventListener('click', async () => {
+          try {
+            if (await DeviceOrientationEvent.requestPermission() === 'granted') listen();
+          } catch { /* permission not available here; the ticket stays still */ }
+        });
+      }
+    } else {
+      listen();
     }
   }
   reducedMotion.addEventListener('change', () => { if (reducedMotion.matches) { ticket.style.setProperty('--ticket-rx', '0deg'); ticket.style.setProperty('--ticket-ry', '0deg'); } });
