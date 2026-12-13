@@ -323,3 +323,6 @@
 /* smaller tray, headline overlaps it */
 @media(min-width:801px){.home-d{--fw:min(44vw,68svh,600px)}.home-d-plate{margin-top:calc(var(--fs) * -.42)}.home-d .hd-c{margin-top:calc(var(--fs) * -.95)}}
 @media(max-width:800px){.home-d-plate{width:min(80vw,440px);margin-top:min(-15vw,-60px)}.home-d .hd-c{margin-top:min(-14vw,-56px)}}
+/* headline words a bit smaller */
+@media(min-width:801px){.home-d{--fs:min(5.5vw,9svh,92px)}}
+@media(max-width:800px){.home-d .hd-b{font-size:min(23vw,108px)}.home-d .hd-a{font-size:min(10vw,46px)}.home-d .hd-c{font-size:min(10.5vw,46px)}}
