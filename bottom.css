@@ -466,3 +466,5 @@
 }
 @media(max-width:360px){.hg-go{font-size:0;gap:0;padding:8px}}
 @media(max-width:760px){.hungry{padding-bottom:30px}}
+.hungry{padding-top:calc(clamp(84px,15vw,230px) * .08 + 4px)}
+@media(max-width:760px){.hungry{padding-top:12px}}
